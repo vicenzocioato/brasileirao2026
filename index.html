@@ -1,65 +1,72 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Brasileirão 2026 · Guia dos clubes</title>
     <link rel="stylesheet" href="src/style.css">
 </head>
-
 <body>
     <header id="header">
-
-        <div id="logo">
-            <img src="img/logo.png" alt="">
-        </div>
-        <form action="#" id="form">
-        <select name="times" id="times">
-            <option value="0" class="time" selected>Campeonato Brasileiro</option>
-            <option value="1" class="time">Athletico PR</option>
-            <option value="2" class="time">Atlético MG</option>
-            <option value="3" class="time">Bahia</option>
-            <option value="4" class="time">Botafogo</option>
-            <option value="5" class="time">Bragantino</option>
-            <option value="6" class="time">Chapecoense</option>
-            <option value="7" class="time">Corinthians</option>
-            <option value="8" class="time">Coritiba</option>
-            <option value="9" class="time">Cruzeiro</option>
-            <option value="10" class="time">Flamengo</option>
-            <option value="11" class="time">Fluminense</option>
-            <option value="12" class="time">Grêmio</option>
-            <option value="13" class="time">Internacional</option>
-            <option value="14" class="time">Mirassol</option>
-            <option value="15" class="time">Palmeiras</option>
-            <option value="16" class="time">Remo</option>
-            <option value="17" class="time">Santos</option>
-            <option value="18" class="time">São Paulo</option>
-            <option value="19" class="time">Vasco</option>
-            <option value="20" class="time">Vitória</option>
-        </select>
-        <button type="submit">Descobrir</button>
+        <img id="logo" src="img/logo.png" alt="Brasileirão">
+        <form id="form">
+            <label for="times" class="sr">Escolha um clube</label>
+            <select id="times"></select>
         </form>
     </header>
-    <div id="all">
+    <nav id="escudos" aria-label="Clubes"></nav>
 
-    <aside id="aside"></aside>
-    <main>
-    <figure>
-        <img src="" alt="" id="escudo">
-    </figure>
-    <figure id="std">
-        <img src="" alt="" id="estadio">
-        <label for="estadio" id="label"></label>
-    </figure>
+    <main id="app">
+        <section class="hero">
+            <figure class="shield"><img id="escudo" src="" alt=""></figure>
+            <div class="hero-txt">
+                <p class="kicker" id="kicker">Brasileirão 2026</p>
+                <h1 id="nome"></h1>
+                <div class="stats">
+                    <div class="pos"><span id="pos"></span><small id="posLabel">lugar</small></div>
+                    <div class="stat"><b id="pts"></b><small>pontos</small></div>
+                    <div class="stat wide"><b id="situacao"></b><small>em 2027</small></div>
+                </div>
+                <div class="bar"><i id="barra"></i></div>
+                <p class="bar-txt" id="barraTxt"></p>
+            </div>
+        </section>
+
+        <div class="grid">
+            <section class="card" id="sobre">
+                <h2>Sobre o clube</h2>
+                <p id="descricao"></p>
+                <figure id="std">
+                    <img id="estadio" src="" alt="">
+                    <figcaption id="label"></figcaption>
+                </figure>
+            </section>
+
+            <section class="card" id="plantel">
+                <h2>Plantel <small id="escInfo"></small></h2>
+                <p id="tecnico"></p>
+                <div id="grupos"></div>
+            </section>
+        </div>
+
+        <section class="card" id="classificacao">
+            <h2>Classificação final · Série A 2026</h2>
+            <div class="legend">
+                <span class="z lib">Libertadores</span>
+                <span class="z pre">Pré-Libertadores</span>
+                <span class="z sul">Sul-Americana</span>
+                <span class="z reb">Rebaixamento</span>
+            </div>
+            <div class="scroll">
+                <table>
+                    <thead><tr><th>Pos.</th><th>Clube</th><th>Pts</th></tr></thead>
+                    <tbody id="tabela"></tbody>
+                </table>
+            </div>
+        </section>
     </main>
-    
-
-
-    </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.2/color-thief.umd.js"></script>
     <script src="src/script.js"></script>
 </body>
-
 </html>
-

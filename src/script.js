@@ -148,67 +148,256 @@ const times = [
     }
 ]
 
-const aside = document.getElementById('aside')
-const escudo = document.getElementById('escudo')
-const label = document.getElementById('label')
-const estadio = document.getElementById('estadio')
-const fundo = document.getElementById('all')
-const header = document.getElementById("header")
 
-const form = document.getElementById("form")
-const select = document.getElementById("times")
+const tabela = [[10, 82], [15, 75], [9, 72], [11, 63], [3, 60], [1, 58], [17, 56], [5, 53], [19, 53], [2, 52], [18, 49], [7, 47], [8, 47], [20, 44], [12, 44], [14, 44], [4, 43], [13, 41], [16, 32], [6, 25]]
 
-renderizar(0)
-
-form.addEventListener("submit", function (e) {
-    e.preventDefault()
-
-    const indice = select.value
-    renderizar(indice)
-})
-
-const colorThief = new ColorThief()
-
-
-function renderizar(indice) {
-    aside.innerText = times[indice].descricao
-    escudo.src = times[indice].escudo
-    estadio.src = times[indice].estadio
-    label.innerText = times[indice].nomeEstadio
-
-    if (escudo.complete) {
-        aplicarCor()
-    } else {
-        escudo.onload = aplicarCor
+const plantel = {
+    1: {
+        ref: "lista parcial", tecnico: "Odair Hellmann",
+        goleiros: ["Mycael", "Santos", "Matheus Soares"],
+        defensores: ["Aguirre", "Arthur Dias", "Léo", "Terán", "Benavídez", "Esquivel", "Gilberto", "Léo Derik", "Dantas"],
+        meias: ["João Cruz", "Zapelli", "Jadson", "Portilla", "Raul", "Dudu", "Riquelme", "Luiz Gustavo"],
+        atacantes: ["Viveros", "Mendoza", "Leozinho", "Julimar", "Luiz Fernando", "Kerwin Vargas", "Jorge Rivaldo"]
+    },
+    2: {
+        ref: "lista parcial", tecnico: "Eduardo Dominguez",
+        goleiros: [],
+        defensores: ["Léo Duarte"],
+        meias: ["Bernard", "Cuello"],
+        atacantes: []
+    },
+    3: {
+        ref: "lista parcial", tecnico: "Rogerio Ceni",
+        goleiros: ["Guido Herrera"],
+        defensores: ["Luciano Juba", "Marco Moreno"],
+        meias: ["Éverton Ribeiro", "Rodrigo Nestor"],
+        atacantes: ["Alejo Véliz", "Cristian Olivera"]
+    },
+    4: {
+        ref: "lista parcial", tecnico: "Tite",
+        goleiros: ["Gabriel Batista", "Warleson"],
+        defensores: ["Alex Telles", "Paulinho", "Lucas Monzón"],
+        meias: ["Danilo"],
+        atacantes: []
+    },
+    5: {
+        ref: "lista parcial", tecnico: "Wagner Mancini",
+        goleiros: [],
+        defensores: [],
+        meias: ["Mosquera"],
+        atacantes: ["Eduardo Sasha", "Fernando", "Lucas Barbosa"]
+    },
+    6: {
+        ref: "lista parcial", tecnico: "Vinicius Bergantin",
+        goleiros: ["Aurélio"],
+        defensores: ["Kauan", "Caetano", "Doma"],
+        meias: ["David", "Carvalho", "Max", "Heitor", "Fernando"],
+        atacantes: ["Túlio", "Giovanni Augusto"]
+    },
+    7: {
+        ref: "lista parcial", tecnico: "Clarence Seedorf",
+        goleiros: ["Hugo Souza"],
+        defensores: [],
+        meias: ["Rodrigo Garro", "Vitinho"],
+        atacantes: ["Yuri Alberto", "Memphis Depay", "Kayke César"]
+    },
+    8: {
+        ref: "lista parcial", tecnico: "Fernando Seabra",
+        goleiros: [],
+        defensores: [],
+        meias: ["Josué"],
+        atacantes: ["Bruno Lopes", "Pedro Rocha"]
+    },
+    9: {
+        ref: "lista parcial", tecnico: "Tite",
+        goleiros: [],
+        defensores: ["Gabriel Rojas"],
+        meias: ["Matheus Pereira", "Arroyo"],
+        atacantes: ["Kaio Jorge", "Gabriel Pec", "Bruno Rodrigues"]
+    },
+    10: {
+        ref: "lista parcial", tecnico: "Leonardo Jardim",
+        goleiros: ["Rossi"],
+        defensores: ["Emerson Royal", "Léo Ortiz", "Vitão", "Ayrton Lucas", "Léo Pereira", "Varela"],
+        meias: ["Pulgar", "Paquetá", "Carrascal", "Jorginho", "Evertton Araújo", "Arrascaeta"],
+        atacantes: ["Pedro", "Samuel Lino", "Luiz Araújo", "Bruno Henrique"]
+    },
+    11: {
+        ref: "lista parcial", tecnico: "Marcão",
+        goleiros: ["Fábio", "Marcelo Pitaluga", "Vitor Eudes"],
+        defensores: ["Thiago Silva", "Ignácio", "Freytes", "Guga", "Samuel Xavier", "Renê", "Guilherme Arana"],
+        meias: ["Martinelli", "Hércules", "Nonato", "Paulo Henrique Ganso", "Lucho Acosta"],
+        atacantes: ["Hulk", "Germán Cano", "Canobbio", "Savarino", "Soteldo", "Kevin Serna", "John Kennedy"]
+    },
+    12: {
+        ref: "lista parcial", tecnico: "Grêmio",
+        goleiros: ["Weverton", "Gabriel Grando", "Thiago Stallbaum", "Gabriel Menegon"],
+        defensores: ["Kannemann", "Fabián Balbuena", "Gustavo Martins", "Erick Noriega", "Marcos Rocha", "Marlon", "Caio Paulista"],
+        meias: ["Villasanti", "Juan Nardoni", "Dodi", "Willian", "Tetê", "Francis Amuzu", "Danilo"],
+        atacantes: ["Carlos Vinícius", "Martin Braithwaite", "Cristian Pavón"]
+    },
+    13: {
+        ref: "lista parcial", tecnico: "Eduardo Baptista",
+        goleiros: ["Sergio Rochet", "Anthoni", "Matheus Cunha", "Kauan"],
+        defensores: ["Mercado", "Guillermo Maripán", "Juninho", "Ronaldo", "Aguirre", "Bernabei"],
+        meias: ["Alan Patrick", "Villagra", "Thiago Maia"],
+        atacantes: ["Alerrandro", "Johan Carbonero", "Vitinho"]
+    },
+    14: {
+        ref: "lista parcial", tecnico: "Rafael Guanaes",
+        goleiros: [],
+        defensores: ["Igor Formiga", "Reinaldo"],
+        meias: [],
+        atacantes: []
+    },
+    15: {
+        ref: "lista parcial", tecnico: "Abel Ferreira",
+        goleiros: ["Carlos Miguel", "Marcelo Lomba", "Bruno Bertinato"],
+        defensores: ["Gustavo Gómez", "Murilo", "Bruno Fuchs", "Alexander Barboza", "Benedetti", "Giay", "Khellven", "Piquerez", "Jefté", "Arthur"],
+        meias: ["Marlon Freitas", "Andreas Pereira", "Mauricio", "Felipe Anderson", "Lucas Evangelista", "Emiliano Martínez", "Larson"],
+        atacantes: ["Vitor Roque", "Flaco López", "Jhon Arias", "Paulinho", "Ramón Sosa"]
+    },
+    16: {
+        ref: "lista parcial", tecnico: "Juan Carlos Osorio",
+        goleiros: [],
+        defensores: ["Matheus Felipe", "Zé Ivaldo"],
+        meias: ["Edson Fernando"],
+        atacantes: ["Jajá"]
+    },
+    17: {
+        ref: "lista parcial", tecnico: "Cuca",
+        goleiros: [],
+        defensores: [],
+        meias: ["Neymar"],
+        atacantes: ["Gabigol"]
+    },
+    18: {
+        ref: "lista parcial", tecnico: "Dorival",
+        goleiros: [],
+        defensores: [],
+        meias: [],
+        atacantes: ["Jonathan Calleri", "Luciano"]
+    },
+    19: {
+        ref: "lista parcial", tecnico: "Pedro Emanuel",
+        goleiros: ["Léo Jardim"],
+        defensores: ["Carlos Cuesta", "Robert Renan", "Lucas Piton", "Puma Rodríguez", "Paulinho"],
+        meias: ["Tchê Tchê", "Jair", "Johan Rojas", "Nuno Moreira", "Barros", "Adson", "David"],
+        atacantes: ["Andrés Gómez", "Spinelli"]
+    },
+    20: {
+        ref: "lista parcial", tecnico: "Jair Ventura",
+        goleiros: [],
+        defensores: ["Brítez", "Fabiano Souza"],
+        meias: ["Walace", "Pochettino", "Erick"],
+        atacantes: ["Renê"]
     }
 }
 
+function zona(pos) {
+    if (pos <= 5) return ["Libertadores", "lib"]
+    if (pos <= 7) return ["Pré-Libertadores", "pre"]
+    if (pos <= 13) return ["Sul-Americana", "sul"]
+    if (pos <= 16) return ["Série A", ""]
+    return ["Série B", "reb"]
+}
 
+const $ = id => document.getElementById(id)
+const select = $("times")
+const colorThief = typeof ColorThief !== "undefined" ? new ColorThief() : null
+
+times.forEach((t, i) => select.add(new Option(i === 0 ? "Campeonato Brasileiro" : t.nome, i)))
+select.addEventListener("change", () => renderizar(select.value))
+
+montarTabela()
+montarEscudos()
+renderizar(0)
+
+function renderizar(i) {
+    i = Number(i)
+    const t = times[i]
+    select.value = i
+    $("nome").innerText = t.nome
+    $("descricao").innerText = t.descricao
+    $("escudo").src = t.escudo
+    $("escudo").alt = "Escudo " + t.nome
+
+    const pos = tabela.findIndex(l => l[0] === i) + 1
+    const campeonato = i === 0
+    if (campeonato) {
+        $("pos").innerText = "1º"; $("posLabel").innerText = "campeão"
+        $("pts").innerText = "Flamengo · 82"; $("situacao").innerText = "20 clubes"
+        document.querySelector(".stat small").innerText = "título"
+    } else {
+        $("pos").innerText = pos + "º"; $("posLabel").innerText = "lugar"
+        $("pts").innerText = tabela[pos - 1][1]
+        $("situacao").innerText = zona(pos)[0]
+        document.querySelector(".stat small").innerText = "pontos"
+    }
+
+    // Estádio
+    const temEstadio = !!t.estadio
+    $("std").hidden = !temEstadio
+    if (temEstadio) { $("estadio").src = t.estadio; $("estadio").alt = t.nomeEstadio; $("label").innerText = t.nomeEstadio }
+
+    montarPlantel(i)
+    document.querySelectorAll("#escudos button").forEach(b => b.classList.toggle("on", Number(b.dataset.i) === i))
+    document.querySelector(".hero").style.setProperty("--foto", temEstadio ? `url("${t.estadio}")` : "none")
+    if (!campeonato) {
+        const pts = tabela[pos - 1][1]
+        contar($("pts"), pts)
+        $("barra").style.width = Math.round(pts / 82 * 100) + "%"
+        $("barraTxt").innerText = pos === 1 ? "Campeão da temporada" : (82 - pts) + " pontos atrás do campeão"
+    } else { $("barra").style.width = "100%"; $("barraTxt").innerText = "Flamengo foi campeão com 82 pontos" }
+    document.querySelectorAll("#tabela tr").forEach(tr => tr.classList.toggle("sel", Number(tr.dataset.i) === i))
+
+    if ($("escudo").complete) aplicarCor(); else $("escudo").onload = aplicarCor
+}
+
+function montarPlantel(i) {
+    const p = plantel[i], box = $("grupos")
+    $("tecnico").innerText = p ? "Técnico: " + p.tecnico : ""
+    $("escInfo").innerText = p ? p.ref : ""
+    if (!p) {
+        box.innerHTML = `<p class="vazio">${i === 0 ? "Escolha um clube para ver o plantel." : "Plantel ainda não cadastrado para este clube."}</p>`
+        return
+    }
+    box.innerHTML = [["Goleiros", "goleiros"], ["Defensores", "defensores"], ["Meio-campistas", "meias"], ["Atacantes", "atacantes"]]
+        .map(([t, k]) => `<div class="grp"><h3>${t}<span>${p[k].length}</span></h3><ul>${p[k].map(n => `<li>${n}</li>`).join("")}</ul></div>`).join("")
+}
+
+function contar(el, ate) {
+    const ini = performance.now()
+        ; (function f(t) {
+            const k = Math.min((t - ini) / 700, 1)
+            el.innerText = Math.round(ate * (1 - Math.pow(1 - k, 3)))
+            if (k < 1) requestAnimationFrame(f)
+        })(ini)
+}
+
+function montarEscudos() {
+    $("escudos").innerHTML = times.map((t, i) => i ? `<button type="button" data-i="${i}" title="${t.nome}"><img src="${t.escudo}" alt="${t.nome}"></button>` : "").join("")
+    $("escudos").onclick = e => { const b = e.target.closest("button"); if (b) renderizar(b.dataset.i) }
+}
+
+function montarTabela() {
+    $("tabela").innerHTML = tabela.map(([idx, pts], n) => {
+        const [, cls] = zona(n + 1)
+        return `<tr data-i="${idx}" tabindex="0" class="${cls}">
+            <td>${n + 1}º</td><td><img src="${times[idx].escudo}" alt="">${times[idx].nome}</td><td>${pts}</td></tr>`
+    }).join("")
+    document.querySelectorAll("#tabela tr").forEach(tr => {
+        const ir = () => { renderizar(tr.dataset.i); window.scrollTo({ top: 0, behavior: "smooth" }) }
+        tr.addEventListener("click", ir)
+        tr.addEventListener("keydown", e => { if (e.key === "Enter") ir() })
+    })
+}
+
+// A cor do escudo só destaca detalhes (borda, número, glow), nunca o fundo da página
 function aplicarCor() {
-    header.style.backgroundColor="rgba(0, 0, 80, 0.9)"
-    if (!escudo.naturalWidth) return
-
-    const cor = colorThief.getColor(escudo)
-
-    fundo.style.opacity = 0
-
-    setTimeout(() => {
-        fundo.style.background =
-            `linear-gradient(135deg, rgb(${cor[0]},${cor[1]},${cor[2]}), #000)`
-        fundo.style.opacity = 1
-    }, 300)
-
-    if (ehVermelho(cor)) {
-    header.style.backgroundColor="black"
-}
-}
-
-function ehVermelho(rgb) {
-    const [r, g, b] = rgb
-
-    return (
-        r > 150 &&     
-        r > g * 1.2 && 
-        r > b * 1.2     
-    )
+    let cor = [255, 217, 0]
+    try { if (colorThief && $("escudo").naturalWidth) cor = colorThief.getColor($("escudo")) } catch (e) { }
+    const lum = 0.299 * cor[0] + 0.587 * cor[1] + 0.114 * cor[2]
+    if (lum < 110) cor = cor.map(c => Math.round(c + (255 - c) * 0.55)) // clareia cores escuras
+    document.documentElement.style.setProperty("--accent", `rgb(${cor})`)
 }
